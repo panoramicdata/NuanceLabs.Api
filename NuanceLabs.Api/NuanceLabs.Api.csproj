@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<NeutralResourcesLanguage>en</NeutralResourcesLanguage>
+		<!-- RF006: Refit's source generator falls back to the reflection request builder for some
+		     signatures. NuanceLabsClientBase creates its clients with RestService.For<T>(), which the diagnostic
+		     permits; this library is not trimmed or AOT-published. -->
+		<NoWarn>$(NoWarn);RF006</NoWarn>
+		<PackageId>NuanceLabs.Api</PackageId>
+		<Owners>Panoramic Data Limited</Owners>
+		<PackageProjectUrl>https://github.com/panoramicdata/NuanceLabs.Api</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/panoramicdata/NuanceLabs.Api</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageIcon>Icon.png</PackageIcon>
+		<Description>An unofficial, typed .NET client for the Nuance Labs API (AI avatar conversations, nuancelabs.ai): a server client that mints session tokens, lists and ends conversations, reads transcripts and usage, a session client that creates, follows and abandons the conversation, and documented models for the realtime data channel. Includes a read-only mode, rate-limit aware retries and certificate pinning. Not affiliated with Nuance Labs, Inc.</Description>
+		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<PackageTags>NuanceLabs;Nuance Labs;AI Avatar;Conversational AI;Realtime;REST;Refit;PanoramicData</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Nerdbank.GitVersioning" PrivateAssets="all" />
+		<PackageReference Include="Refit" />
+		<PackageReference Include="Refit.Reflection" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="Icon.png" Pack="true" PackagePath="" />
+		<None Include="..\README.md" Link="README.md" Pack="true" PackagePath="" />
+	</ItemGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="NuanceLabs.Api.Test" />
+	</ItemGroup>
+</Project>

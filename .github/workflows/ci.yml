@@ -107,9 +107,11 @@ jobs:
       with:
         dotnet-version: 11.0.x
 
+    # Kept on the floating v1 tag: governance rule CI-08 requires the literal "uses: NuGet/login@v1" shape of the
+    # Meraki.Api trusted publishing workflow, which conflicts with Codacy's pin-to-SHA check for this one action.
     - name: Login to NuGet
       id: login
-      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+      uses: NuGet/login@v1 # nosemgrep
       with:
         user: david_n_m_bond
 

@@ -58,8 +58,8 @@ foreach (var sessionEvent in events.Events)
 {
 	switch (sessionEvent)
 	{
-		case QueuedSessionEvent queued:
-			Console.WriteLine($"Queued at position {queued.Position}");
+		case StartedSessionEvent started:
+			Console.WriteLine($"Started, {started.SecondsRemaining} s remaining");
 			break;
 		case AdmittedSessionEvent admitted:
 			Console.WriteLine($"Join {admitted.LivekitUrl} with the token in the event");

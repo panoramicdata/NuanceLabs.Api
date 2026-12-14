@@ -1,4 +1,5 @@
 using System.Reflection;
+using NuanceLabs.Api.Test.Support;
 using static NuanceLabs.Api.Test.Support.Offenders;
 
 namespace NuanceLabs.Api.Test.Core;
@@ -16,7 +17,7 @@ public partial class InventoryTests
 	/// <summary>The non-deprecated rows, each of which must be implemented once its category leaves pending-categories.txt.</summary>
 	private const int DocumentedOperations = 9;
 
-	private static readonly string RepoRoot = FindRepoRoot();
+	private static readonly string RepoRoot = RepositoryRoot.Path;
 	private static readonly List<Row> Rows = ParseRows();
 	private static readonly HashSet<string> PendingCategories = ReadPendingCategories();
 	private static readonly List<Operation> Operations = FindOperations();

@@ -1,4 +1,5 @@
 using System.Net;
+using NuanceLabs.Api.Test.Support;
 
 namespace NuanceLabs.Api.Test.Core;
 
@@ -14,12 +15,7 @@ public class ApiExceptionTests
 		exception.Body.Should().BeNull();
 		exception.Code.Should().BeNull();
 		exception.Detail.Should().BeNull();
-		exception.ErrorType.Should().BeNull();
-		exception.SafetyError.Should().BeNull();
-		exception.Active.Should().BeNull();
-		exception.Limit.Should().BeNull();
-		exception.RenewsAt.Should().BeNull();
-		exception.MaxCharacters.Should().BeNull();
+		exception.ShouldHaveNoSpecialDetails();
 		exception.RetryAfter.Should().BeNull();
 		exception.RequestId.Should().BeNull();
 	}

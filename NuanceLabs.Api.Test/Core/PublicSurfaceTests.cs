@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Xml.Linq;
+using NuanceLabs.Api.Test.Support;
 using static NuanceLabs.Api.Test.Support.Offenders;
 
 namespace NuanceLabs.Api.Test.Core;
@@ -42,7 +43,7 @@ public class PublicSurfaceTests
 	[Fact]
 	public void SourceAndDocs_HaveNoEmDashes()
 	{
-		var root = FindRoot();
+		var root = RepositoryRoot.Path;
 		var offending = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)
 			.Where(f => (f.EndsWith(".cs", StringComparison.Ordinal) || f.EndsWith(".md", StringComparison.Ordinal))
 				&& !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
@@ -52,16 +53,5 @@ public class PublicSurfaceTests
 			.Select(f => Path.GetRelativePath(root, f));
 
 		AssertNone(offending, "prose, comments and docs use no em dashes");
-	}
-
-	private static string FindRoot()
-	{
-		var directory = new DirectoryInfo(AppContext.BaseDirectory);
-		while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "NuanceLabs.Api.slnx")))
-		{
-			directory = directory.Parent;
-		}
-
-		return directory?.FullName ?? throw new InvalidOperationException("Could not find the repository root (NuanceLabs.Api.slnx).");
 	}
 }

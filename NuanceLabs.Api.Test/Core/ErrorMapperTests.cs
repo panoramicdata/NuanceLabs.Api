@@ -37,12 +37,7 @@ public class ErrorMapperTests
 		exception.Code.Should().Be(NuanceLabsErrorCodes.Busy);
 		exception.RetryAfter.Should().Be(TimeSpan.FromSeconds(3));
 		exception.RequestId.Should().BeNull();
-		exception.ErrorType.Should().BeNull();
-		exception.SafetyError.Should().BeNull();
-		exception.Active.Should().BeNull();
-		exception.Limit.Should().BeNull();
-		exception.RenewsAt.Should().BeNull();
-		exception.MaxCharacters.Should().BeNull();
+		exception.ShouldHaveNoSpecialDetails();
 		exception.Body.Should().NotBeNull();
 	}
 

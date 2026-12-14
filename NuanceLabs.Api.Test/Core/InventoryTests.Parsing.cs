@@ -67,15 +67,4 @@ public partial class InventoryTests
 				.Select(m => (Method: m, Attribute: m.GetCustomAttribute<HttpMethodAttribute>()))
 				.Where(x => x.Attribute is not null)
 				.Select(x => new Operation(t.Name, x.Method.Name, x.Attribute!.Method.Method, Normalize(x.Attribute.Path))))];
-
-	private static string FindRepoRoot()
-	{
-		var directory = new DirectoryInfo(AppContext.BaseDirectory);
-		while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "NuanceLabs.Api.slnx")))
-		{
-			directory = directory.Parent;
-		}
-
-		return directory?.FullName ?? throw new InvalidOperationException("Could not find the repository root (NuanceLabs.Api.slnx).");
-	}
 }

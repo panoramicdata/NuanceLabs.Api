@@ -16,14 +16,14 @@ namespace NuanceLabs.Api.Realtime;
 public static class RealtimeProtocol
 {
 	/// <summary>The data topic every conversation event travels on, in both directions.</summary>
-	public const string DataTopic = "nuance_live";
+	public static string DataTopic { get; } = "nuance_live";
 
 	/// <summary>The data topic of the clock sync pings (inbound) and pongs (outbound).</summary>
-	public const string ClockSyncTopic = "clock-sync";
+	public static string ClockSyncTopic { get; } = "clock-sync";
 
 	/// <summary>The most bytes one data packet you send may carry; a larger event goes as a LiveKit text stream on the same topic.</summary>
-	public const int MaxSentPacketBytes = 64_000;
+	public static int MaxSentPacketBytes { get; } = 64_000;
 
 	/// <summary>The most bytes one data packet you receive carries (15 KiB); a larger event arrives as <see cref="MessagePartEvent"/> packets.</summary>
-	public const int MaxReceivedPacketBytes = 15 * 1024;
+	public static int MaxReceivedPacketBytes { get; } = 15 * 1024;
 }

@@ -7,11 +7,11 @@ namespace NuanceLabs.Api.Models.SessionTokens;
 public static class PersonaIds
 {
 	/// <summary>The default persona.</summary>
-	public const string Sam = "sam";
+	public static string Sam { get; } = "sam";
 
 	/// <summary>The persona <c>sonia</c>.</summary>
-	public const string Sonia = "sonia";
+	public static string Sonia { get; } = "sonia";
 
 	/// <summary>The persona <c>mira</c>.</summary>
-	public const string Mira = "mira";
+	public static string Mira { get; } = "mira";
 }

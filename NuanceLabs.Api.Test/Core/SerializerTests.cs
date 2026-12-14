@@ -118,11 +118,11 @@ public class SerializerTests
 	{
 		NuanceLabsFormatting.FormatScalar(new Uri("https://x.test/a")).Should().Be("https://x.test/a");
 		NuanceLabsFormatting.FormatScalar(new object()).Should().Be("System.Object");
-		NuanceLabsFormatting.FormatScalar(new NoText()).Should().BeEmpty();
+		NuanceLabsFormatting.FormatScalar(new NoText(null)).Should().BeEmpty();
 	}
 
-	private sealed class NoText
+	private sealed class NoText(string? text)
 	{
-		public override string? ToString() => null;
+		public override string? ToString() => text;
 	}
 }

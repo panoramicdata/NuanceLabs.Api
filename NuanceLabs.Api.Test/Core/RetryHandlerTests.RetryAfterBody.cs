@@ -9,35 +9,9 @@ namespace NuanceLabs.Api.Test.Core;
 public partial class RetryHandlerTests
 {
 	/// <summary>A response stream that cannot be rewound, as a real connection's is: it can be read once.</summary>
-	private sealed class ReadOnceStream(string text) : Stream
+	private sealed class ReadOnceStream(string text) : MemoryStream(Encoding.UTF8.GetBytes(text))
 	{
-		private readonly MemoryStream _inner = new(Encoding.UTF8.GetBytes(text));
-
-		public override bool CanRead => true;
-
 		public override bool CanSeek => false;
-
-		public override bool CanWrite => false;
-
-		public override long Length => throw new NotSupportedException();
-
-		public override long Position
-		{
-			get => throw new NotSupportedException();
-			set => throw new NotSupportedException();
-		}
-
-		public override void Flush()
-		{
-		}
-
-		public override int Read(byte[] buffer, int offset, int count) => _inner.Read(buffer, offset, count);
-
-		public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-
-		public override void SetLength(long value) => throw new NotSupportedException();
-
-		public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 	}
 
 	private static HttpResponseMessage StreamedResponse(HttpStatusCode status, string body)
@@ -124,9 +98,7 @@ public partial class RetryHandlerTests
 			new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"active_sessions":2}""") }
 		]);
 		var transport = new DelegateHandler((_, _) => Task.FromResult(responses.Dequeue()));
-		using var client = TestClient.Create(transport, o => (o.MaxRetries, o.RetryBaseDelay) = (1, TimeSpan.Zero));
-
-		var usage = await client.Usage.GetAsync(TestContext.Current.CancellationToken);
+		var usage = await GetUsageWithOneImmediateRetryAsync(transport);
 
 		usage.ActiveSessions.Should().Be(2);
 		transport.Requests.Should().HaveCount(2);

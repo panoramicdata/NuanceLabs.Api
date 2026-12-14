@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using System.Net;
 using NuanceLabs.Api.Handlers;
+using NuanceLabs.Api.Models.Usage;
 using NuanceLabs.Api.Test.Support;
 
 namespace NuanceLabs.Api.Test.Core;
@@ -14,6 +15,13 @@ public partial class RetryHandlerTests
 			await Task.Delay(Timeout.InfiniteTimeSpan, token);
 			throw new InvalidOperationException("unreachable");
 		});
+
+	/// <summary>Gets the usage through a client that retries once with no back-off.</summary>
+	private static async Task<UsageReport> GetUsageWithOneImmediateRetryAsync(HttpMessageHandler transport)
+	{
+		using var client = TestClient.Create(transport, o => (o.MaxRetries, o.RetryBaseDelay) = (1, TimeSpan.Zero));
+		return await client.Usage.GetAsync(TestContext.Current.CancellationToken);
+	}
 
 	[Fact]
 	public async Task AttemptTimeout_RaisesTimeoutException()
@@ -69,9 +77,7 @@ public partial class RetryHandlerTests
 		var stub = new StubHandler();
 		stub.Enqueue(HttpStatusCode.ServiceUnavailable);
 		stub.Enqueue(HttpStatusCode.OK, """{"active_sessions":5}""");
-		using var client = TestClient.Create(stub, o => (o.MaxRetries, o.RetryBaseDelay) = (1, TimeSpan.Zero));
-
-		var usage = await client.Usage.GetAsync(TestContext.Current.CancellationToken);
+		var usage = await GetUsageWithOneImmediateRetryAsync(stub);
 
 		usage.ActiveSessions.Should().Be(5);
 		stub.Calls.Should().HaveCount(2);
